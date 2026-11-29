@@ -1,0 +1,65 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "woocommerce",
+  "version": "1.0.1",
+  "description": "Look up WooCommerce orders, products, customers and sales, and update orders, stock, prices and coupons in your store.",
+  "author": {
+    "name": "Flexkit"
+  },
+  "homepage": "https://github.com/flexkit-io/plugins/tree/main/woocommerce",
+  "repository": "https://github.com/flexkit-io/plugins",
+  "license": "MIT",
+  "keywords": [
+    "woocommerce",
+    "wordpress",
+    "ecommerce",
+    "orders",
+    "flexkit"
+  ],
+  "extensions": {
+    "io.flexkit": {
+      "schemaVersion": 1,
+      "displayName": "WooCommerce",
+      "logo": "./assets/logo.svg",
+      "category": "ecommerce",
+      "supportedScopes": [
+        "project",
+        "personal"
+      ],
+      "requiredInputs": [],
+      "capabilities": {
+        "agentTools": true,
+        "automationDelivery": false
+      },
+      "auth": {
+        "type": "oauth2",
+        "provider": "woocommerce",
+        "credentialGroup": "woocommerce",
+        "requiredScopes": [
+          "read"
+        ],
+        "accessLevels": [
+          {
+            "id": "read-only",
+            "label": "Read-only",
+            "description": "Look up orders, products, customers, coupons and sales reports. The agent can't change anything in the store.",
+            "requiredScopes": [
+              "read"
+            ]
+          },
+          {
+            "id": "full",
+            "label": "Full access",
+            "description": "Also lets the agent update orders, add order notes, issue refunds, and change products, stock, prices, customers and coupons. Changes follow your project's approval rules.",
+            "requiredScopes": [
+              "read_write"
+            ]
+          }
+        ],
+        "mcpServers": [
+          "woocommerce"
+        ]
+      }
+    }
+  }
+}
