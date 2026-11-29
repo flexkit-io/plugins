@@ -83,7 +83,22 @@ test('access levels need generic MCP OAuth, distinct ids and the default level a
 
   assert.doesNotThrow(() => checkAccessLevels(auth));
   assert.throws(() => checkAccessLevels({ ...auth, provider: 'google', type: 'oauth2' }), /generic MCP OAuth/);
-  assert.doesNotThrow(() => checkAccessLevels({ ...auth, provider: 'woocommerce', type: 'oauth2' }));
+  const woo = {
+    type: 'oauth2',
+    provider: 'woocommerce',
+    requiredScopes: ['read'],
+    accessLevels: [
+      { id: 'read-only', requiredScopes: ['read'] },
+      { id: 'full', requiredScopes: ['read_write'] },
+    ],
+  };
+  assert.doesNotThrow(() => checkAccessLevels(woo));
+  assert.throws(() => checkAccessLevels({ ...woo, type: 'mcp-oauth' }), /requires auth type oauth2/);
+  assert.throws(() => checkAccessLevels({ type: 'mcp-oauth', provider: 'woocommerce' }), /requires auth type oauth2/);
+  assert.throws(
+    () => checkAccessLevels({ ...woo, accessLevels: [woo.accessLevels[0]!, { id: 'full', requiredScopes: ['read', 'write'] }] }),
+    /exactly one key scope/
+  );
   assert.throws(() => checkAccessLevels({ ...auth, accessLevels: [levels[0]!, { ...levels[1]!, id: 'read-only' }] }), /Duplicate/);
   assert.throws(() => checkAccessLevels({ ...auth, requiredScopes: ['a:write'] }), /first access level/);
 });
