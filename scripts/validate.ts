@@ -14,7 +14,7 @@ interface AccessLevelAuth {
 
 /**
  * Rules the platform also enforces, which the JSON schema cannot express:
- * access levels only for the generic MCP OAuth provider, distinct ids, and
+ * access levels only for the generic MCP OAuth provider or WooCommerce, distinct ids, and
  * requiredScopes equal to the first (default) level's scopes.
  */
 export function checkAccessLevels(auth: AccessLevelAuth): void {
@@ -24,8 +24,11 @@ export function checkAccessLevels(auth: AccessLevelAuth): void {
     return;
   }
 
-  if (auth.type !== 'mcp-oauth' || auth.provider !== 'mcp') {
-    throw new Error('Access levels need generic MCP OAuth (type mcp-oauth, provider mcp)');
+  const genericMcp = auth.type === 'mcp-oauth' && auth.provider === 'mcp';
+  const woocommerce = auth.type === 'oauth2' && auth.provider === 'woocommerce';
+
+  if (!genericMcp && !woocommerce) {
+    throw new Error('Access levels need generic MCP OAuth (type mcp-oauth, provider mcp) or WooCommerce');
   }
 
   if (new Set(levels.map((level) => level.id)).size !== levels.length) {

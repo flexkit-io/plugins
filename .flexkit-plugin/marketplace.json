@@ -47,6 +47,11 @@
       "description": "Work with a Shopify store: orders, fulfillment, products, inventory, customers and more through the Admin API."
     },
     {
+      "name": "woocommerce",
+      "source": "./woocommerce",
+      "description": "Look up WooCommerce orders, products, customers and sales, and update orders, stock, prices and coupons in your store."
+    },
+    {
       "name": "resend",
       "source": "./resend",
       "description": "Send and track email with Resend, and manage contacts, broadcasts, templates and domains."

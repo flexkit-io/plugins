@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { checkAccessLevels, checkThirdPartyApproval, containedPath, stripSkillToolGrants, validateCatalog, validateSkill } from '../scripts/validate.ts';
 
 test('all vendored and first-party plugins conform', async () => {
-  assert.equal(await validateCatalog(resolve(import.meta.dirname, '..')), 18);
+  assert.equal(await validateCatalog(resolve(import.meta.dirname, '..')), 19);
 });
 test('package containment rejects traversal and root aliases', () => {
   assert.throws(() => containedPath('/catalog/slack', '../gmail/plugin.json'));
@@ -83,6 +83,7 @@ test('access levels need generic MCP OAuth, distinct ids and the default level a
 
   assert.doesNotThrow(() => checkAccessLevels(auth));
   assert.throws(() => checkAccessLevels({ ...auth, provider: 'google', type: 'oauth2' }), /generic MCP OAuth/);
+  assert.doesNotThrow(() => checkAccessLevels({ ...auth, provider: 'woocommerce', type: 'oauth2' }));
   assert.throws(() => checkAccessLevels({ ...auth, accessLevels: [levels[0]!, { ...levels[1]!, id: 'read-only' }] }), /Duplicate/);
   assert.throws(() => checkAccessLevels({ ...auth, requiredScopes: ['a:write'] }), /first access level/);
 });

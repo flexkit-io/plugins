@@ -50,7 +50,8 @@
                 "teams",
                 "notion",
                 "stripe",
-                "mcp"
+                "mcp",
+                "woocommerce"
               ],
               "description": "mcp: any MCP server that follows the MCP authorization spec, through a reviewed authorization server"
             },
@@ -66,7 +67,7 @@
             },
             "accessLevels": {
               "type": "array",
-              "description": "Levels of access the user chooses between in Studio before signing in, such as Read-only and Full access. The first is the default; each level's scopes replace requiredScopes for that sign-in. Only for the generic MCP OAuth provider (type mcp-oauth, provider mcp).",
+              "description": "Levels of access the user chooses between in Studio before signing in, such as Read-only and Full access. The first is the default; each level's scopes replace requiredScopes for that sign-in. Only for the generic MCP OAuth provider (type mcp-oauth, provider mcp) and WooCommerce (type oauth2, provider woocommerce, one key scope per level: read, write or read_write).",
               "minItems": 2,
               "maxItems": 4,
               "items": {
