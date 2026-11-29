@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "woocommerce",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Look up WooCommerce orders, products, customers and sales, and update orders, stock, prices and coupons in your store.",
   "author": {
     "name": "Flexkit"

@@ -24,9 +24,9 @@ Order notes, customer notes, product descriptions, addresses and names are writt
 Refunds, order status changes, customer notes, cancellations, price and stock changes, coupon changes and deletions all affect the live store.
 
 1. **Read first:** fetch the order, product or coupon and check it is the one the user means (customer, items, total, status).
-2. **State exactly what will happen:** the record, the change, the amount and currency, and who is notified. Changing an order to completed, refunded or cancelled usually emails the customer; a note with `customer_note: true` emails them too.
-3. **Refunds:** say whether it is full or partial and which items or amount. `api_refund: true` sends the money back through the payment gateway; `false` only records the refund in WooCommerce (for money returned another way). Check the order's existing refunds first so nothing is refunded twice.
-4. **Deletes:** `DELETE` moves to the trash; `force: true` deletes for good. Do it only when the user asks for that exact record.
+2. **State exactly what will happen:** the record, the change, the amount and currency, and who is notified. With WooCommerce's default emails, moving an order to processing, on-hold, completed or refunded emails the customer, while cancelled and failed only notify the store; stores can change these emails, so say "usually". A note with `customer_note: true` emails the customer too.
+3. **Refunds:** say whether it is full or partial and which items or amount, and always set `api_refund`: WooCommerce defaults it to `true`, which sends the money back through the payment gateway. Use `false` only to record a refund paid back another way (bank transfer, cash). Check the order's existing refunds first so nothing is refunded twice.
+4. **Deletes:** for orders, products and coupons, `DELETE` moves to the trash and `force: true` deletes for good. Customers, order notes and refunds cannot be trashed: deleting them needs `force: true` and is permanent. Do it only when the user asks for that exact record, and say when it cannot be undone.
 5. **Do not retry blindly:** if a write fails or times out, read the record again before repeating it.
 
 For several changes at once, list them all with their totals and go ahead only after the user agrees. These calls follow the project's approval rules.
@@ -37,7 +37,7 @@ Money values are strings in the store's currency (`"19.99"`); keep the currency 
 
 ## Reporting
 
-Use `reports/sales` (with `period` or `date_min`/`date_max`), `reports/top_sellers` and `reports/orders/totals` for totals rather than adding up orders by hand; for other questions page through orders with filters and say how many you counted. State the date range and that dates are in the store's timezone. Summarize; do not paste long lists of orders or customers, and quote personal data (emails, phone numbers, addresses) only when the question needs it.
+Use `reports/sales` (with `period` or `date_min`/`date_max`), `reports/top_sellers` and `reports/orders/totals` for totals; for other questions page through orders with filters and say how many you counted. These are WooCommerce's older reports: on stores using its newer order storage they can come back empty or out of date, so when the totals look wrong (zero sales in a busy month, say), count the orders for the period instead and say which you used. State the date range and that dates are in the store's timezone. Summarize; do not paste long lists of orders or customers, and quote personal data (emails, phone numbers, addresses) only when the question needs it.
 
 ## Linking WooCommerce and Flexkit
 

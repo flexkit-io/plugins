@@ -18,6 +18,11 @@ interface AccessLevelAuth {
  * requiredScopes equal to the first (default) level's scopes.
  */
 export function checkAccessLevels(auth: AccessLevelAuth): void {
+  // The WooCommerce provider only works with the store's key approval page (oauth2).
+  if (auth.provider === 'woocommerce' && auth.type !== 'oauth2') {
+    throw new Error('The woocommerce provider requires auth type oauth2');
+  }
+
   const levels = auth.accessLevels;
 
   if (!levels) {
@@ -29,6 +34,14 @@ export function checkAccessLevels(auth: AccessLevelAuth): void {
 
   if (!genericMcp && !woocommerce) {
     throw new Error('Access levels need generic MCP OAuth (type mcp-oauth, provider mcp) or WooCommerce');
+  }
+
+  const keyScope = (scopes: string[] | undefined) =>
+    // A write-only key cannot read the order the platform checks it with.
+    scopes?.length === 1 && ['read', 'read_write'].includes(scopes[0]!);
+
+  if (woocommerce && (!keyScope(auth.requiredScopes) || levels.some((level) => !keyScope(level.requiredScopes)))) {
+    throw new Error('WooCommerce asks for exactly one key scope per level: read or read_write');
   }
 
   if (new Set(levels.map((level) => level.id)).size !== levels.length) {
