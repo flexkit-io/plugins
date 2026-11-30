@@ -15,21 +15,29 @@ description: >
   any mention of projects.dev or adding/provisioning/connecting a cloud service.
 ---
 
-## Choose MCP or CLI
+## Choose a workflow
 
-Before installing or running the CLI, check which workflow supports the task. If Stripe MCP exposes provisioning capabilities, such as `GetV2ProvisioningEligibility`, and supports the task, use its MCP workflow. Inspect the exposed tools without invoking provisioning mutations to detect support. Listing existing provisioned services requires the CLI workflow with `stripe projects status --json`, not MCP.
+Stripe offers two separate provisioning interfaces:
 
-When both workflows are available and support the task, honor the user’s preference, or use MCP by default. Recommend another available workflow if it better supports the task, while respecting the user’s preference. If their instructions conflict, ask which workflow to use. Select one workflow for the task instead of mixing them or switching because the other is available.
+- **Provisioning** uses the `PostV2Provisioning*` and `GetV2Provisioning*` tools. It can be a better fit for remote deployments where the user doesn’t want to handle provider secret values. Supported deployments reference provisioned resources instead of passing secret values to the agent.
+- **Stripe Projects** uses the `stripe projects` commands. It can be a better fit for local development, where the CLI can write environment variables to the local workspace.
 
-For the MCP workflow, fetch and read the full plaintext or Markdown content from `https://docs.stripe.com/projects/mcp.md` into your context before starting. For example, this command retrieves the Markdown version:
+Before choosing, check whether Stripe MCP is connected with the provisioning tools needed for the task, and whether the Stripe CLI and Projects plugin are installed. Check availability without provisioning resources or installing software.
 
-```bash
-curl -fsSL https://docs.stripe.com/projects/mcp.md
-```
+If both workflows are available and support the task, follow the user’s preference. If they haven’t stated one, recommend the workflow that fits their setup, or default to provisioning if neither is a better fit. If setup is needed, explain it before proceeding. Don’t mix workflows or switch if the only reason for switching is because the other one is available.
 
-Read the whole document, including any additional chunks, without using a summarizer agent or a summary-only fetch. Follow the document’s MCP workflow instead of the CLI instructions that follow.
+For the MCP workflow, reference the provisioning documentation:
 
-If MCP isn’t available or doesn’t support the task, use the CLI workflow for tasks it supports. All remaining sections apply only to the CLI workflow, including installation if needed.
+**https://docs.stripe.com/projects/mcp.md**
+
+Relevant sections cover:
+
+- Onboarding: connecting Stripe MCP, selecting an account, and checking eligibility
+- Supported operations, request fields, and response states
+- Provider configuration, environment variables, and supported export mappings
+- Bundle limits, artifact upload requirements, and deployment and domain restrictions
+
+If no workflow is selected and MCP is unavailable or unsupported, use CLI for tasks it supports. All remaining sections apply only to CLI, including installation if needed.
 
 ## Stripe Projects — Service Provisioning
 
