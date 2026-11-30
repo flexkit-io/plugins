@@ -52,6 +52,11 @@
       "description": "Look up WooCommerce orders, products, customers and sales, and update orders, stock, prices and coupons in your store."
     },
     {
+      "name": "magento",
+      "source": "./magento",
+      "description": "Look up Magento orders, products, customers and stock, and invoice, ship, refund and update records in your Magento 2 or Adobe Commerce store."
+    },
+    {
       "name": "resend",
       "source": "./resend",
       "description": "Send and track email with Resend, and manage contacts, broadcasts, templates and domains."
