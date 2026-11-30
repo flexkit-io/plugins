@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "google-search-console",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Query search performance, URL indexing and sitemaps with Google Search Console.",
   "author": {
     "name": "Flexkit"
@@ -20,6 +20,7 @@
       "logo": "./assets/logo.svg",
       "category": "analytics",
       "supportedScopes": [
+        "project",
         "personal"
       ],
       "requiredInputs": [],
