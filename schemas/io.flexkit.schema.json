@@ -131,7 +131,8 @@
               "type": "string",
               "enum": [
                 "shopify",
-                "magento"
+                "magento",
+                "shipstation"
               ]
             },
             "credentialGroup": {

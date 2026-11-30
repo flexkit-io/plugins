@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shipstation",
+  "version": "1.0.0",
+  "description": "Look up ShipStation shipments, labels, tracking, rates and inventory, and buy labels, hold or tag shipments and update stock.",
+  "author": {
+    "name": "Flexkit"
+  },
+  "homepage": "https://github.com/flexkit-io/plugins/tree/main/shipstation",
+  "repository": "https://github.com/flexkit-io/plugins",
+  "license": "MIT",
+  "keywords": [
+    "shipstation",
+    "shipping",
+    "labels",
+    "fulfillment",
+    "flexkit"
+  ],
+  "extensions": {
+    "io.flexkit": {
+      "schemaVersion": 1,
+      "displayName": "ShipStation",
+      "logo": "./assets/logo.svg",
+      "category": "ecommerce",
+      "supportedScopes": [
+        "project",
+        "personal"
+      ],
+      "requiredInputs": [],
+      "capabilities": {
+        "agentTools": true,
+        "automationDelivery": false
+      },
+      "auth": {
+        "type": "credentials",
+        "provider": "shipstation",
+        "credentialGroup": "shipstation",
+        "mcpServers": [
+          "shipstation"
+        ]
+      }
+    }
+  }
+}
