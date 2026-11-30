@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "google-analytics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Report on traffic, engagement, key events and revenue with Google Analytics 4.",
   "author": {
     "name": "Flexkit"
@@ -16,7 +16,7 @@
       "displayName": "Google Analytics",
       "logo": "./assets/logo.svg",
       "category": "analytics",
-      "supportedScopes": ["personal"],
+      "supportedScopes": ["project", "personal"],
       "requiredInputs": [],
       "capabilities": {
         "agentTools": true,
