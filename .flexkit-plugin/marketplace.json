@@ -27,6 +27,11 @@
       "description": "Report on traffic, engagement, key events and revenue with Google Analytics 4."
     },
     {
+      "name": "google-merchant-center",
+      "source": "./google-merchant-center",
+      "description": "Find disapproved products and account issues, report on Shopping performance and prices, and update products, inventory and promotions in Google Merchant Center."
+    },
+    {
       "name": "notion",
       "source": "./notion",
       "description": "Search and work with your Notion workspace."

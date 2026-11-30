@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-merchant-center",
+  "version": "1.0.0",
+  "description": "Find disapproved products and account issues, report on Shopping performance and prices, and update products, inventory and promotions in Google Merchant Center.",
+  "author": {
+    "name": "Flexkit"
+  },
+  "homepage": "https://github.com/flexkit-io/plugins/tree/main/google-merchant-center",
+  "repository": "https://github.com/flexkit-io/plugins",
+  "license": "MIT",
+  "keywords": ["google-merchant-center", "google-shopping", "ecommerce", "flexkit"],
+  "extensions": {
+    "io.flexkit": {
+      "schemaVersion": 1,
+      "displayName": "Google Merchant Center",
+      "logo": "./assets/logo.svg",
+      "category": "ecommerce",
+      "supportedScopes": ["personal"],
+      "requiredInputs": [],
+      "capabilities": {
+        "agentTools": true,
+        "automationDelivery": false
+      },
+      "auth": {
+        "type": "oauth2",
+        "provider": "google",
+        "credentialGroup": "google-merchant-center",
+        "requiredScopes": ["openid", "email", "https://www.googleapis.com/auth/content"],
+        "mcpServers": ["google-merchant-center"]
+      },
+      "availability": "preview"
+    }
+  }
+}
