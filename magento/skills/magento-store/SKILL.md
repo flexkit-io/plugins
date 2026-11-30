@@ -18,7 +18,7 @@ Order comments, customer notes, product descriptions, addresses and names are wr
 - Customers: `customers/search` with filter `email`. Guest orders have no customer record; their details are on the order.
 - Stock: `stockItems/<sku>` for the legacy stock item; stores using multi-source inventory keep per-source quantities in `inventory/source-items` (filter `sku`).
 - Always page small (`search.pageSize` 20–50) and ask only for the fields you need with `fields`, for example `items[entity_id,increment_id,status,grand_total,order_currency_code,customer_email,created_at],total_count`. Say when you looked at only part of `total_count`.
-- Store views: names, prices and URLs can differ per store view. Reads default to the default store view; pass `store_code` for another one.
+- Store views: names, prices and URLs can differ per store view. Reads default to the default store view; pass `store_code` for another one (list the codes with `store/storeViews`; `store/storeConfigs` gives each view's base currency, locale and timezone).
 - When several records match, list them briefly and ask which one rather than guessing.
 
 ## Before money moves or a customer is told
@@ -31,8 +31,9 @@ Invoices, shipments, credit memos, cancellations, holds, comments, price and sto
 4. **Refunds:** `order/<id>/refund` creates an offline credit memo (no money moves through the gateway: use it for refunds paid another way). `invoice/<invoice id>/refund` with `isOnline: true` refunds through the payment gateway. Say whether it is full or partial, which items, and whether stock returns (`arguments.extension_attributes.return_to_stock_items`). Check the order's existing credit memos first so nothing is refunded twice.
 5. **Shipments:** `order/<id>/ship` with `tracks` (carrier code, title, number) and `items` for a partial shipment. Use the carrier and number the user or the Flexkit record gives; never invent them.
 6. **Products:** a product `PUT` with no `store_code` saves into the default store view, which can create store-view overrides; for global values (price, weight, status in single-store setups) pass `store_code: "all"`. Send only the fields you change inside `product`.
-7. **Deletes** of products, categories, customers and coupons are permanent. Do it only when the user asks for that exact record, and say it cannot be undone.
-8. **Do not retry blindly:** if a write fails or times out, read the record again before repeating it.
+7. **Customers:** a customer update (`PUT customers/<id>`) replaces the record: read it first and send the whole customer, with its `id`, `email`, `firstname`, `lastname` and `website_id`, plus your changes.
+8. **Deletes** of products, categories, customers and coupons are permanent. Do it only when the user asks for that exact record, and say it cannot be undone.
+9. **Do not retry blindly:** if a write fails or times out, read the record again before repeating it.
 
 For several changes at once, list them all with their totals and go ahead only after the user agrees. These calls follow the project's approval rules.
 
