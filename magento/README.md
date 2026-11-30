@@ -1,4 +1,4 @@
-# Magento
+# Adobe Commerce (Magento)
 
 Look up orders, invoices, shipments, credit memos, products, categories, stock, customers and cart price rules in a Magento 2 (Magento Open Source or Adobe Commerce) store, and, with full access, add order comments, hold, cancel, invoice, ship and refund orders, and change products, prices, stock, customers and coupons, through a Magento server that Flexkit hosts.
 
