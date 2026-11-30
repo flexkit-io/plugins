@@ -62,6 +62,11 @@
       "description": "Look up Magento orders, products, customers and stock, and invoice, ship, refund and update records in your Magento 2 or Adobe Commerce store."
     },
     {
+      "name": "shipstation",
+      "source": "./shipstation",
+      "description": "Look up ShipStation shipments, labels, tracking, rates and inventory, and buy labels, hold or tag shipments and update stock."
+    },
+    {
       "name": "resend",
       "source": "./resend",
       "description": "Send and track email with Resend, and manage contacts, broadcasts, templates and domains."
