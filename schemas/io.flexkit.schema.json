@@ -130,7 +130,8 @@
             "provider": {
               "type": "string",
               "enum": [
-                "shopify"
+                "shopify",
+                "magento"
               ]
             },
             "credentialGroup": {
