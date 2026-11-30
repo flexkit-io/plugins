@@ -20,7 +20,7 @@
   "extensions": {
     "io.flexkit": {
       "schemaVersion": 1,
-      "displayName": "Magento",
+      "displayName": "Adobe Commerce (Magento)",
       "logo": "./assets/logo.svg",
       "category": "ecommerce",
       "supportedScopes": [
