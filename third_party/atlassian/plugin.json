@@ -68,7 +68,7 @@
       "upstream": {
         "repository": "https://github.com/atlassian/atlassian-mcp-server",
         "path": "",
-        "sha": "352a02b05189e2a958a973867cc6eca365cb8fc3"
+        "sha": "e7b96a35085bcfcf1f7e62368b2069caee492fa4"
       }
     }
   }
