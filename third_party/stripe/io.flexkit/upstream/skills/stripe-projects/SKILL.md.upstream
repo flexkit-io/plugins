@@ -15,7 +15,8 @@ description: >
   vars, or any mention of projects.dev or adding/provisioning/connecting a cloud
   service.
 allowed-tools:
-  - Bash(stripe *)
+  - Bash(stripe projects *)
+  - Bash(stripe --version)
   - Bash(which stripe)
   - Skill
   - Read
@@ -23,7 +24,7 @@ allowed-tools:
   - mcp__stripe__stripe_api_read
   - mcp__stripe__stripe_api_write
   - mcp__stripe__stripe_api_details
-  - mcp__stripe__stripe_api_search
+  - mcp__stripe__stripe_search
   - mcp__stripe__search_stripe_documentation
 
 ---
@@ -41,18 +42,20 @@ Don’t mix workflows or switch midway through a task.
 
 Read the provisioning documentation for the MCP workflow:
 
-**https://docs.stripe.com/projects/mcp.md**
+**https://docs.stripe.com/provisioning/mcp.md**
 
 The sections below are a quick reference for common pitfalls and points of confusion. Follow the linked documentation for complete workflows and requirements.
 
 ### Using operations
 
+- Find provisioning API operations with `stripe_search`. Pass the action and resource together in `query`, for example `Find the API operation to list provisioning resources` or `Find the API operation to create a provisioning provider connection`.
+- Use `stripe_api_details` to read the full schema before calling an operation.
 - Provisioning operations are named `PostV2Provisioning*` and `GetV2Provisioning*`. Call them through `stripe_api_write` and `stripe_api_read`; no tool has those names itself.
 
 ### Onboarding
 
 - If Stripe MCP isn’t connected, recommend the Stripe plugin or connector. If the client doesn’t offer one, point to the [MCP setup instructions](https://docs.stripe.com/mcp.md).
-- If only sandbox is connected, ask the user to reauthorize Stripe MCP with the intended live account, then re-list connected accounts.
+- If only sandbox is connected, ask the user to reauthorize Stripe MCP with their live account, then re-list connected accounts. If they can’t, or the list still shows only sandbox, send them to **https://dashboard.stripe.com/projects/new?sign\_in=mcp** to finish setup.
 - If `GetV2ProvisioningEligibility` returns `is_eligible: false` on that live account, send the user to `https://dashboard.stripe.com/b/<account ID>/projects/new?sign_in=mcp`. Explain that this enables provisioning on the account, not that it creates a project. Recheck the same account when they return. If the operation itself is unavailable, don’t assume the account is ineligible.
 
 ### Providers
@@ -63,12 +66,14 @@ The sections below are a quick reference for common pitfalls and points of confu
 ### Domains
 
 - You can buy a domain through Stripe Provisioning, attach it to a production Vercel deployment, and point a provisioning-managed domain’s DNS at that site.
-- Provisioning supports attaching a domain to a Vercel site and configuring supported DNS without requiring the user to visit provider pages or make manual DNS changes. Follow the [custom-domain guide](https://docs.stripe.com/projects/mcp.md#custom-domain).
+- Provisioning supports attaching a domain to a Vercel site and configuring supported DNS without requiring the user to visit provider pages or make manual DNS changes. Follow the [custom-domain guide](https://docs.stripe.com/provisioning/mcp.md#custom-domain).
+- After starting a DNS update, tell the user that the changes can take a few minutes to take effect. Keep them informed while waiting so they know the operation is still in progress.
+- For Squarespace, removing a domain cancels your subscription. You still own the domain for the remainder of the current period, but it won’t renew. After it expires, it stops working and eventually becomes available for registration again.
 
 ### Billing
 
 - **Set up or replace the card:** Use `PostV2ProvisioningPaymentMethodRequests` and send the returned Stripe-hosted link. Provisioning only supports a single card for billing: you can replace the configured card but not add a second one. After the user returns, read `GetV2ProvisioningPaymentProfile` to verify the change.
-- **Explain or change a limit:** A spend limit is a cap, not a charge. The default cap applies separately to each provider, not to their combined spend. A provider-specific cap overrides it. Changing a card doesn’t affect limits. Follow the [billing guide](https://docs.stripe.com/projects/mcp.md#payment-methods-and-spending-limits).
+- **Explain or change a limit:** A spend limit is a cap, not a charge. The default cap applies separately to each provider, not to their combined spend. A provider-specific cap overrides it. Changing a card doesn’t affect limits. Follow the [billing guide](https://docs.stripe.com/provisioning/mcp.md#payment-methods-and-spending-limits).
 
 ## Provision through the Stripe CLI
 
