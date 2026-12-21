@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stripe",
-  "version": "8.5.1",
-  "description": "Stripe agent plugin with skills for Stripe integrations including best practices, API and SDK upgrade guidance, and a remote MCP server configuration.",
+  "version": "8.6.5",
+  "description": "Accept payments and manage your business with Stripe. Build and debug integrations with help from the Docs. Set up hosting, domains, and databases. Incorporate your company with Stripe Atlas.",
   "author": {
     "name": "Stripe",
     "url": "https://stripe.com"
@@ -47,7 +47,7 @@
       "upstream": {
         "repository": "https://github.com/stripe/ai",
         "path": "providers/agent-plugins/plugin",
-        "sha": "2946882adfee307ac5f3ab9954595df375d630a7"
+        "sha": "071b938af90f59729b516c2ad48b83580341b5c0"
       }
     }
   }
