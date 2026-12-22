@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "humanless",
+  "version": "1.0.0",
+  "description": "Find existing Humanless inboxes and SMS numbers and check which test identities are about to expire.",
+  "author": {
+    "name": "Humanless"
+  },
+  "homepage": "https://usehumanless.com",
+  "repository": "https://github.com/flexkit-io/plugins",
+  "license": "MIT",
+  "keywords": [
+    "humanless",
+    "email",
+    "sms",
+    "testing"
+  ],
+  "extensions": {
+    "io.flexkit": {
+      "schemaVersion": 1,
+      "displayName": "Humanless",
+      "logo": "./assets/logo.svg",
+      "category": "communication",
+      "supportedScopes": [
+        "personal"
+      ],
+      "requiredInputs": [],
+      "capabilities": {
+        "agentTools": true,
+        "automationDelivery": false
+      },
+      "auth": {
+        "type": "mcp-oauth",
+        "provider": "mcp",
+        "credentialGroup": "humanless",
+        "requiredScopes": [
+          "identities:read",
+          "offline_access"
+        ],
+        "mcpServers": [
+          "humanless"
+        ]
+      }
+    }
+  }
+}
